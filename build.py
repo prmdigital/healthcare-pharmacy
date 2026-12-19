@@ -31,7 +31,7 @@ def version(path: str) -> str:
     return hashlib.md5((ROOT / path).read_bytes()).hexdigest()[:8]
 
 
-SERVICE_PAGES = {"new-rx", "refill", "transfer", "minor-ailments"}
+SERVICE_PAGES = {"new-rx", "refill", "transfer", "minor-ailments", "travel"}
 META_RE =re.compile(r"\A\s*<!--(.*?)-->\s*", re.S)
 
 
