@@ -18,12 +18,18 @@ Run:  python build.py
 from pathlib import Path
 import re
 import shutil
+import hashlib
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 LAYOUT = (SRC / "partials" / "layout.html").read_text(encoding="utf-8")
 HEADER = (SRC / "partials" / "header.html").read_text(encoding="utf-8")
 FOOTER = (SRC / "partials" / "footer.html").read_text(encoding="utf-8")
+
+def version(path: str) -> str:
+    """Short content hash, so browsers fetch the file again whenever it changes."""
+    return hashlib.md5((ROOT / path).read_bytes()).hexdigest()[:8]
+
 
 SERVICE_PAGES = {"new-rx", "refill", "transfer", "minor-ailments"}
 META_RE =re.compile(r"\A\s*<!--(.*?)-->\s*", re.S)
@@ -57,6 +63,8 @@ def main():
                 .replace("{{title}}", meta.get("title", "Healthcare Pharmacy"))
                 .replace("{{description}}", meta.get("description", ""))
                 .replace("{{page}}", page.name)
+                .replace("{{css_v}}", version("css/styles.css"))
+                .replace("{{js_v}}", version("js/main.js"))
                 .replace("{{header}}", header)
                 .replace("{{footer}}", FOOTER)
                 .replace("{{body}}", body.strip()))

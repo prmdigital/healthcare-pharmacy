@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const ORDER = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
   const fmt = (m) => {
     const h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? "pm" : "am";
-    return `${((h + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${ap}`;
+    return `${((h + 11) % 12) + 1}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${ap}`;
   };
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Vancouver", hour: "numeric", minute: "numeric", hourCycle: "h23" })
     .formatToParts(new Date());
@@ -48,10 +48,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const [open, close] = HOURS[day];
   let statusText, isOpen = false;
   if (nowMin >= open && nowMin < close) { isOpen = true; statusText = `Open now · until ${fmt(close)}`; }
-  else if (nowMin < open) { statusText = `Closed · opens today at ${fmt(open)}`; }
+  else if (nowMin < open) { statusText = `Closed · opens ${fmt(open)}`; }
   else {
     const next = ORDER[(ORDER.indexOf(day) + 1) % 7];
-    statusText = `Closed · opens tomorrow at ${fmt(HOURS[next][0])}`;
+    statusText = `Closed · opens ${fmt(HOURS[next][0])} tomorrow`;
   }
   document.querySelectorAll("[data-open-status]").forEach((el) => {
     el.innerHTML = `<span class="status-dot${isOpen ? "" : " closed"}"></span>${statusText}`;
