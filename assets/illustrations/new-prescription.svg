@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" fill="none" stroke="#1e2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="190" cy="138" r="112" fill="#e6e8f3" stroke="none"/>
+  <line x1="58" y1="246" x2="318" y2="246" stroke-opacity=".25"/>
+  <g transform="rotate(-8 130 140)">
+    <rect x="70" y="52" width="120" height="160" rx="6" fill="#fff"/>
+    <text x="88" y="98" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#1e2560" stroke="none">Rx</text>
+    <line x1="90" y1="120" x2="170" y2="120" stroke="#c9cde6"/>
+    <line x1="90" y1="134" x2="160" y2="134" stroke="#c9cde6"/>
+    <line x1="90" y1="148" x2="168" y2="148" stroke="#c9cde6"/>
+    <path d="M90 186c8-14 16 6 24-4s14 6 22-4 10 4 16 0"/>
+  </g>
+  <g transform="rotate(10 235 150)">
+    <rect x="185" y="58" width="100" height="184" rx="16" fill="#1e2560"/>
+    <rect x="193" y="76" width="84" height="142" rx="6" fill="#fff" stroke="none"/>
+    <line x1="226" y1="67" x2="244" y2="67" stroke="#3a418f"/>
+    <rect x="210" y="96" width="50" height="66" rx="3" fill="#efe8db" stroke-width="2"/>
+    <text x="217" y="118" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="700" fill="#1e2560" stroke="none">Rx</text>
+    <line x1="217" y1="130" x2="252" y2="130" stroke="#c9cde6" stroke-width="2"/>
+    <line x1="217" y1="139" x2="247" y2="139" stroke="#c9cde6" stroke-width="2"/>
+    <path d="M203 101V89h12M255 89h12v12M267 157v12h-12M215 169h-12v-12" stroke="#e4463b"/>
+    <circle cx="235" cy="196" r="9" fill="#e4463b" stroke="#fff"/>
+  </g>
+  <path d="M308 58v16M300 66h16" stroke="#e4463b"/>
+  <circle cx="318" cy="104" r="5" stroke="#3a418f"/>
+  <circle cx="58" cy="78" r="4" fill="#e4463b" stroke="none"/>
+</svg>

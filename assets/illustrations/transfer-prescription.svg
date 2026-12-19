@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" fill="none" stroke="#1e2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="180" cy="148" r="112" fill="#e6e8f3" stroke="none"/>
+  <line x1="28" y1="222" x2="332" y2="222" stroke-opacity=".25"/>
+  <rect x="45" y="140" width="80" height="80" fill="#fff"/>
+  <rect x="40" y="124" width="90" height="18" fill="#3a418f"/>
+  <path d="M40 142q7.5 10 15 0q7.5 10 15 0q7.5 10 15 0q7.5 10 15 0q7.5 10 15 0q7.5 10 15 0" fill="#3a418f"/>
+  <rect x="72" y="180" width="26" height="40" fill="#efe8db"/>
+  <rect x="52" y="162" width="14" height="14" fill="#e6e8f3" stroke-width="2.5"/>
+  <rect x="104" y="162" width="14" height="14" fill="#e6e8f3" stroke-width="2.5"/>
+  <rect x="232" y="128" width="92" height="92" fill="#fff"/>
+  <rect x="226" y="108" width="104" height="22" fill="#e4463b"/>
+  <path d="M226 130q6.5 10 13 0q6.5 10 13 0q6.5 10 13 0q6.5 10 13 0q6.5 10 13 0q6.5 10 13 0q6.5 10 13 0q6.5 10 13 0" fill="#e4463b"/>
+  <rect x="265" y="176" width="26" height="44" fill="#efe8db"/>
+  <rect x="242" y="152" width="14" height="14" fill="#e6e8f3" stroke-width="2.5"/>
+  <rect x="300" y="152" width="14" height="14" fill="#e6e8f3" stroke-width="2.5"/>
+  <rect x="268" y="146" width="20" height="20" rx="4" fill="#1e2560" stroke="none"/>
+  <path d="M278 150v12M272 156h12" stroke="#fff" stroke-width="3"/>
+  <path d="M100 112Q175 20 248 90" stroke-dasharray="2 10"/>
+  <polyline points="249.4,80.5 254,96 238.4,92.1"/>
+  <g transform="translate(175 58) rotate(8)">
+    <path d="M-20-16l5 5 5-5 5 5 5-5 5 5 5-5 5 5v40a4 4 0 0 1-4 4h-32a4 4 0 0 1-4-4z" fill="#efe8db"/>
+    <circle cx="0" cy="10" r="10" fill="#fff" stroke-width="2.5"/>
+    <path d="M0 4v12M-6 10h12" stroke="#e4463b"/>
+  </g>
+  <circle cx="320" cy="62" r="5" stroke="#3a418f"/>
+  <path d="M44 66v14M37 73h14" stroke="#e4463b"/>
+</svg>

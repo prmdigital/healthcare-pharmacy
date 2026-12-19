@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" fill="none" stroke="#1e2560" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="180" cy="140" r="112" fill="#e6e8f3" stroke="none"/>
+  <line x1="78" y1="246" x2="282" y2="246" stroke-opacity=".25"/>
+  <path d="M93.4 90A100 100 0 0 1 256.6 75.7" stroke="#e4463b" stroke-width="5"/>
+  <polyline points="258.4,63.8 260.5,80.3 244.6,75.4" stroke="#e4463b" stroke-width="5"/>
+  <path d="M266.6 190A100 100 0 0 1 86 174.2" stroke="#e4463b" stroke-width="5"/>
+  <polyline points="97.2,178.7 83.9,168.6 80.2,184.9" stroke="#e4463b" stroke-width="5"/>
+  <rect x="150" y="88" width="60" height="12" fill="#efe8db"/>
+  <rect x="140" y="98" width="80" height="122" rx="12" fill="#efe8db"/>
+  <rect x="145" y="60" width="70" height="28" rx="5" fill="#1e2560"/>
+  <path d="M158 67v14M170 67v14M182 67v14M194 67v14M206 67v14" stroke="#3a418f" stroke-width="2.5"/>
+  <rect x="150" y="122" width="60" height="66" rx="4" fill="#fff"/>
+  <path d="M180 133v20M170 143h20" stroke="#e4463b" stroke-width="5"/>
+  <line x1="160" y1="167" x2="200" y2="167" stroke="#c9cde6"/>
+  <line x1="160" y1="176" x2="190" y2="176" stroke="#c9cde6"/>
+  <g transform="rotate(-28 112 228)">
+    <path d="M103 220h9v16h-9a8 8 0 0 1 0-16z" fill="#e4463b"/>
+    <path d="M112 220h9a8 8 0 0 1 0 16h-9z" fill="#fff"/>
+  </g>
+  <circle cx="250" cy="230" r="11" fill="#fff"/>
+  <line x1="243" y1="230" x2="257" y2="230" stroke-width="2.5"/>
+</svg>

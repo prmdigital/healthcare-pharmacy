@@ -297,6 +297,9 @@ strong { color: var(--ink); }
 .page-head--media .container { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: center; padding: 48px 0; }
 .page-head--media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 @media (max-width: 860px) { .page-head--media .container { grid-template-columns: 1fr; gap: 28px; } }
+.page-head--illus .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; align-items: center; padding: 40px 0; }
+.page-illus { width: 100%; max-width: 340px; height: auto; justify-self: end; }
+@media (max-width: 860px) { .page-head--illus .container { grid-template-columns: 1fr; gap: 20px; padding: 40px 0 44px; } .page-illus { max-width: 220px; justify-self: start; } }
 .breadcrumb { font-size: .9rem; color: var(--muted); margin-bottom: 18px; }
 .breadcrumb a { color: var(--muted); }
 .breadcrumb a:hover { color: var(--navy-800); }
