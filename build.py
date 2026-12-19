@@ -1,0 +1,65 @@
+"""Build the static site.
+
+Each page in src/pages/ starts with a small header block:
+
+    <!--
+    title: Page title
+    description: Meta description
+    active: services
+    -->
+
+The page body is wrapped with the shared header and footer from src/partials/
+and written to the project root (index.html, services.html, ...).
+
+Run:  python build.py
+"""
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).parent
+SRC = ROOT / "src"
+LAYOUT = (SRC / "partials" / "layout.html").read_text(encoding="utf-8")
+HEADER = (SRC / "partials" / "header.html").read_text(encoding="utf-8")
+FOOTER = (SRC / "partials" / "footer.html").read_text(encoding="utf-8")
+
+SERVICE_PAGES = {"new-rx", "refill", "transfer", "minor-ailments"}
+META_RE =re.compile(r"\A\s*<!--(.*?)-->\s*", re.S)
+
+
+def parse(text: str):
+    m = META_RE.match(text)
+    meta = {}
+    if m:
+        for line in m.group(1).strip().splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip()
+        text = text[m.end():]
+    return meta, text
+
+
+def main():
+    pages = sorted((SRC / "pages").glob("*.html"))
+    for page in pages:
+        meta, body = parse(page.read_text(encoding="utf-8"))
+        active = meta.get("active", "")
+        header = HEADER
+        if active:
+            header = header.replace(f'data-key="{active}"', 'aria-current="page"')
+        if active in SERVICE_PAGES:
+            # Keep the parent "Services" menu item highlighted on its sub-pages
+            header = header.replace('data-key="services"', 'class="is-parent-active"')
+        header = re.sub(r'\s?data-key="[^"]*"', "", header)
+        html = (LAYOUT
+                .replace("{{title}}", meta.get("title", "Healthcare Pharmacy"))
+                .replace("{{description}}", meta.get("description", ""))
+                .replace("{{page}}", page.name)
+                .replace("{{header}}", header)
+                .replace("{{footer}}", FOOTER)
+                .replace("{{body}}", body.strip()))
+        (ROOT / page.name).write_text(html, encoding="utf-8")
+        print(f"built {page.name}")
+
+
+if __name__ == "__main__":
+    main()

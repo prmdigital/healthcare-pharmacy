@@ -1,0 +1,60 @@
+<!--
+title: Transfer Your Prescription | Healthcare Pharmacy Surrey
+description: Transfer your prescriptions to Healthcare Pharmacy in Surrey. We contact your current pharmacy and handle everything for you.
+active: transfer
+-->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / Transfer</div>
+    <h1>Transfer Your Prescriptions</h1>
+    <p class="lead">Switching pharmacies is easier than you think. Tell us where your prescriptions are now and we'll take care of the rest.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" style="align-items:start">
+    <div>
+      <h2>We do the work for you</h2>
+      <p>When you transfer, we contact your current pharmacy and move the remaining refills on your prescriptions to Healthcare Pharmacy. You don't need to call them yourself.</p>
+      <ul class="checklist">
+        <li>Transfer one prescription or all of them</li>
+        <li>Your medication history comes with you, so our pharmacist has the full picture</li>
+        <li>We'll call you when your first fill is ready</li>
+        <li>Free local delivery available from your very first order</li>
+      </ul>
+      <div class="notice">Some prescriptions, such as certain controlled medications, can't be transferred between pharmacies. If that applies, we'll let you know and help you get a new prescription.</div>
+    </div>
+
+    <form class="form-card" data-form="transfer" data-success="Thank you! We'll contact your current pharmacy and call you once your prescriptions have been transferred." novalidate>
+      <h2 style="font-size:1.5rem">Transfer request</h2>
+      <div class="form-grid">
+        <div><label for="tr-first">First name</label><input id="tr-first" name="first_name" type="text" autocomplete="given-name" required></div>
+        <div><label for="tr-last">Last name</label><input id="tr-last" name="last_name" type="text" autocomplete="family-name" required></div>
+        <div><label for="tr-dob">Date of birth</label><input id="tr-dob" name="date_of_birth" type="date" required></div>
+        <div><label for="tr-phone">Phone</label><input id="tr-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="full"><label for="tr-email">Email <span class="opt">(optional)</span></label><input id="tr-email" name="email" type="email" autocomplete="email"></div>
+        <div><label for="tr-pharmacy">Current pharmacy name</label><input id="tr-pharmacy" name="current_pharmacy" type="text" required></div>
+        <div><label for="tr-pharmacy-phone">Current pharmacy phone</label><input id="tr-pharmacy-phone" name="current_pharmacy_phone" type="tel" required></div>
+        <fieldset class="full">
+          <legend>Transfer all of my prescriptions?</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="transfer_all" value="yes" checked> Yes, all of them</label>
+            <label><input type="radio" name="transfer_all" value="no"> No, only some</label>
+          </div>
+        </fieldset>
+        <div class="full"><label for="tr-list">Which prescriptions? <span class="opt">(if only some)</span></label><textarea id="tr-list" name="prescriptions" placeholder="Medication names or prescription numbers"></textarea></div>
+        <fieldset class="full">
+          <legend>How would you like to receive them?</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="fulfilment" value="pickup" checked> Pickup in store</label>
+            <label><input type="radio" name="fulfilment" value="delivery"> Free delivery</label>
+          </div>
+        </fieldset>
+        <label class="check full"><input type="checkbox" name="consent" required> I authorize Healthcare Pharmacy to request the transfer of my prescriptions from the pharmacy named above.</label>
+      </div>
+      <button class="btn btn--primary" type="submit" style="margin-top:20px;width:100%">Request transfer</button>
+      <div class="form-status" role="status" aria-live="polite"></div>
+      <p class="form-note">Questions? Call <a href="tel:+17789750017">778-975-0017</a>.</p>
+    </form>
+  </div>
+</section>

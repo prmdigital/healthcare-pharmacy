@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refill a Prescription Online | Healthcare Pharmacy Surrey</title>
+  <meta name="description" content="Request a prescription refill from Healthcare Pharmacy in Surrey online. Choose pickup or free local delivery.">
+  <meta property="og:title" content="Refill a Prescription Online | Healthcare Pharmacy Surrey">
+  <meta property="og:description" content="Request a prescription refill from Healthcare Pharmacy in Surrey online. Choose pickup or free local delivery.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Pharmacy",
+    "name": "Healthcare Pharmacy",
+    "telephone": "+1-778-975-0017",
+    "faxNumber": "+1-778-607-2010",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "13352 Old Yale Road",
+      "addressLocality": "Surrey",
+      "addressRegion": "BC",
+      "postalCode": "V3T 5A4",
+      "addressCountry": "CA"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 49.1851552, "longitude": -122.8523299 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "11:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "13:00" }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="container">
+    <span>13352 Old Yale Road, Surrey, BC</span>
+    <span>Questions? Call <a href="tel:+17789750017">778-975-0017</a></span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Healthcare Pharmacy home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0d6a70"/><path d="M20 11h8v9h9v8h-9v9h-8v-9h-9v-8h9z" fill="#fff"/><circle cx="36" cy="12" r="4" fill="#e0533d"/></svg>
+      <span><strong>Healthcare Pharmacy</strong><small>SURREY, BC</small></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="has-sub">
+          <a href="services.html" class="is-parent-active">Services</a>
+          <ul class="sub">
+            <li><a href="services.html">All Services</a></li>
+            <li><a href="new-prescription.html">New Prescription</a></li>
+            <li><a href="refill-prescription.html" aria-current="page">Refill a Prescription</a></li>
+            <li><a href="transfer-prescription.html">Transfer a Prescription</a></li>
+            <li><a href="minor-ailments.html">Minor Ailments</a></li>
+          </ul>
+        </li>
+        <li><a href="vaccinations.html">Vaccinations</a></li>
+        <li><a href="contact.html">Location &amp; Hours</a></li>
+        <li class="header-cta"><a href="refill-prescription.html">Refill Now</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / Refill</div>
+    <h1>Refill a Prescription</h1>
+    <p class="lead">Request your refill online and we'll have it ready for pickup or delivery. It takes about a minute.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" style="align-items:start">
+    <form class="form-card" data-form="refill" data-success="Thank you! Your refill request is in. We'll contact you when it's ready, or if your prescription needs renewing with your doctor." novalidate>
+      <h2 style="font-size:1.5rem">Refill request</h2>
+      <div class="form-grid">
+        <div><label for="rf-first">First name</label><input id="rf-first" name="first_name" type="text" autocomplete="given-name" required></div>
+        <div><label for="rf-last">Last name</label><input id="rf-last" name="last_name" type="text" autocomplete="family-name" required></div>
+        <div><label for="rf-dob">Date of birth</label><input id="rf-dob" name="date_of_birth" type="date" required></div>
+        <div><label for="rf-phone">Phone</label><input id="rf-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="full"><label for="rf-rx">Prescription number(s) or medication name(s)</label><textarea id="rf-rx" name="prescriptions" placeholder="e.g. Rx 123456, or the medication names on your labels" required></textarea></div>
+        <fieldset class="full">
+          <legend>How would you like to receive it?</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="fulfilment" value="pickup" checked> Pickup in store</label>
+            <label><input type="radio" name="fulfilment" value="delivery"> Free delivery</label>
+          </div>
+        </fieldset>
+        <div class="full"><label for="rf-address">Delivery address <span class="opt">(if delivery)</span></label><input id="rf-address" name="address" type="text" autocomplete="street-address"></div>
+        <div class="full"><label for="rf-date">Needed by <span class="opt">(optional)</span></label><input id="rf-date" name="needed_by" type="date"></div>
+        <label class="check full"><input type="checkbox" name="consent" required> I confirm this information is accurate and consent to Healthcare Pharmacy contacting me about this refill.</label>
+      </div>
+      <button class="btn btn--primary" type="submit" style="margin-top:20px;width:100%">Request refill</button>
+      <div class="form-status" role="status" aria-live="polite"></div>
+      <p class="form-note">You can also refill by calling <a href="tel:+17789750017">778-975-0017</a> or asking at the counter.</p>
+    </form>
+
+    <div>
+      <h2>Good to know</h2>
+      <ul class="checklist">
+        <li>Your prescription number is printed on your medication label.</li>
+        <li>Please allow a few hours for us to prepare your refill. For same-day pickup, request early in the day.</li>
+        <li>No refills left? We'll contact your doctor for a renewal, or your pharmacist may be able to renew it for you.</li>
+        <li>Ask about automatic refills and refill synchronization so your regular medications are always ready on time.</li>
+      </ul>
+      <div class="notice">Running out today? Call us at <a href="tel:+17789750017">778-975-0017</a> and we'll do our best to help.</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 48 48" aria-hidden="true" width="42" height="42"><rect width="48" height="48" rx="14" fill="#11848b"/><path d="M20 11h8v9h9v8h-9v9h-8v-9h-9v-8h9z" fill="#fff"/><circle cx="36" cy="12" r="4" fill="#e0533d"/></svg>
+          <span><strong>Healthcare Pharmacy</strong><small>SURREY, BC</small></span>
+        </a>
+        <p>Your neighbourhood pharmacy on Old Yale Road. Prescriptions, free local delivery, vaccinations and expert advice from pharmacists who know you by name.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="new-prescription.html">New Prescription</a></li>
+          <li><a href="refill-prescription.html">Refills</a></li>
+          <li><a href="transfer-prescription.html">Transfers</a></li>
+          <li><a href="minor-ailments.html">Minor Ailments</a></li>
+          <li><a href="vaccinations.html">Vaccinations</a></li>
+          <li><a href="services.html">All Services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Mon–Fri: 9:00 am – 5:00 pm</li>
+          <li>Saturday: 9:00 am – 11:00 am</li>
+          <li>Sunday: 9:00 am – 1:00 pm</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit or call</h4>
+        <ul>
+          <li>13352 Old Yale Road<br>Surrey, BC V3T 5A4</li>
+          <li>Phone: <a href="tel:+17789750017">778-975-0017</a></li>
+          <li>Fax: 778-607-2010</li>
+          <li><a href="contact.html">Directions &amp; map</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Healthcare Pharmacy. All rights reserved.</span>
+      <span>Information on this site is general and does not replace advice from your pharmacist or doctor.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

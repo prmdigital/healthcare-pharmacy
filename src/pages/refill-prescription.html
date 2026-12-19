@@ -1,0 +1,51 @@
+<!--
+title: Refill a Prescription Online | Healthcare Pharmacy Surrey
+description: Request a prescription refill from Healthcare Pharmacy in Surrey online. Choose pickup or free local delivery.
+active: refill
+-->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / Refill</div>
+    <h1>Refill a Prescription</h1>
+    <p class="lead">Request your refill online and we'll have it ready for pickup or delivery. It takes about a minute.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" style="align-items:start">
+    <form class="form-card" data-form="refill" data-success="Thank you! Your refill request is in. We'll contact you when it's ready, or if your prescription needs renewing with your doctor." novalidate>
+      <h2 style="font-size:1.5rem">Refill request</h2>
+      <div class="form-grid">
+        <div><label for="rf-first">First name</label><input id="rf-first" name="first_name" type="text" autocomplete="given-name" required></div>
+        <div><label for="rf-last">Last name</label><input id="rf-last" name="last_name" type="text" autocomplete="family-name" required></div>
+        <div><label for="rf-dob">Date of birth</label><input id="rf-dob" name="date_of_birth" type="date" required></div>
+        <div><label for="rf-phone">Phone</label><input id="rf-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="full"><label for="rf-rx">Prescription number(s) or medication name(s)</label><textarea id="rf-rx" name="prescriptions" placeholder="e.g. Rx 123456, or the medication names on your labels" required></textarea></div>
+        <fieldset class="full">
+          <legend>How would you like to receive it?</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="fulfilment" value="pickup" checked> Pickup in store</label>
+            <label><input type="radio" name="fulfilment" value="delivery"> Free delivery</label>
+          </div>
+        </fieldset>
+        <div class="full"><label for="rf-address">Delivery address <span class="opt">(if delivery)</span></label><input id="rf-address" name="address" type="text" autocomplete="street-address"></div>
+        <div class="full"><label for="rf-date">Needed by <span class="opt">(optional)</span></label><input id="rf-date" name="needed_by" type="date"></div>
+        <label class="check full"><input type="checkbox" name="consent" required> I confirm this information is accurate and consent to Healthcare Pharmacy contacting me about this refill.</label>
+      </div>
+      <button class="btn btn--primary" type="submit" style="margin-top:20px;width:100%">Request refill</button>
+      <div class="form-status" role="status" aria-live="polite"></div>
+      <p class="form-note">You can also refill by calling <a href="tel:+17789750017">778-975-0017</a> or asking at the counter.</p>
+    </form>
+
+    <div>
+      <h2>Good to know</h2>
+      <ul class="checklist">
+        <li>Your prescription number is printed on your medication label.</li>
+        <li>Please allow a few hours for us to prepare your refill. For same-day pickup, request early in the day.</li>
+        <li>No refills left? We'll contact your doctor for a renewal, or your pharmacist may be able to renew it for you.</li>
+        <li>Ask about automatic refills and refill synchronization so your regular medications are always ready on time.</li>
+      </ul>
+      <div class="notice">Running out today? Call us at <a href="tel:+17789750017">778-975-0017</a> and we'll do our best to help.</div>
+    </div>
+  </div>
+</section>

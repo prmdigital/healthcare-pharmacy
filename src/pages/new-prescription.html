@@ -1,0 +1,51 @@
+<!--
+title: Send a New Prescription | Healthcare Pharmacy Surrey
+description: Upload a photo of your new prescription to Healthcare Pharmacy in Surrey and choose pickup or free local delivery.
+active: new-rx
+-->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / New Prescription</div>
+    <h1>Send Us a New Prescription</h1>
+    <p class="lead">Upload a photo of your prescription and we'll start preparing it right away. We'll call you if we have any questions.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" style="align-items:start">
+    <div>
+      <h2>How it works</h2>
+      <div class="steps" style="grid-template-columns:1fr">
+        <div class="step"><h3>Upload your prescription</h3><p>Take a clear photo of the whole prescription, including the doctor's signature.</p></div>
+        <div class="step"><h3>We prepare it</h3><p>Our pharmacist reviews it, checks it against your other medications and fills it.</p></div>
+        <div class="step"><h3>Pick up or get it delivered</h3><p>We'll contact you when it's ready. Free delivery is available in our local area.</p></div>
+      </div>
+      <p class="notice" style="margin-top:24px"><strong>Please note:</strong> for most prescriptions we'll need to see the original paper copy when you pick up, unless your doctor sends it to us directly. Some medications, such as narcotics and other controlled drugs, can only be filled from the original prescription.</p>
+    </div>
+
+    <form class="form-card" data-form="new-prescription" data-success="Thank you! We've received your prescription and will call you if we have any questions." novalidate>
+      <h2 style="font-size:1.5rem">Prescription details</h2>
+      <div class="form-grid">
+        <div><label for="np-first">First name</label><input id="np-first" name="first_name" type="text" autocomplete="given-name" required></div>
+        <div><label for="np-last">Last name</label><input id="np-last" name="last_name" type="text" autocomplete="family-name" required></div>
+        <div><label for="np-dob">Date of birth</label><input id="np-dob" name="date_of_birth" type="date" required></div>
+        <div><label for="np-phone">Phone</label><input id="np-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="full"><label for="np-email">Email <span class="opt">(optional)</span></label><input id="np-email" name="email" type="email" autocomplete="email"></div>
+        <div class="full"><label for="np-file">Prescription photo</label><input id="np-file" name="prescription" type="file" accept="image/*,.pdf" required></div>
+        <fieldset class="full">
+          <legend>How would you like to receive it?</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="fulfilment" value="pickup" checked> Pickup in store</label>
+            <label><input type="radio" name="fulfilment" value="delivery"> Free delivery</label>
+          </div>
+        </fieldset>
+        <div class="full"><label for="np-address">Delivery address <span class="opt">(if delivery)</span></label><input id="np-address" name="address" type="text" autocomplete="street-address"></div>
+        <div class="full"><label for="np-notes">Anything we should know? <span class="opt">(optional)</span></label><textarea id="np-notes" name="notes" placeholder="Allergies, insurance changes, preferred pickup time…"></textarea></div>
+        <label class="check full"><input type="checkbox" name="consent" required> I confirm this information is accurate and consent to Healthcare Pharmacy contacting me about this prescription.</label>
+      </div>
+      <button class="btn btn--primary" type="submit" style="margin-top:20px;width:100%">Send prescription</button>
+      <div class="form-status" role="status" aria-live="polite"></div>
+      <p class="form-note">Prefer to talk? Call us at <a href="tel:+17789750017">778-975-0017</a>.</p>
+    </form>
+  </div>
+</section>
