@@ -2,6 +2,8 @@
 
 Static website for Healthcare Pharmacy, 13352 Old Yale Road, Surrey, BC.
 
+**Live site:** https://prmdigital.github.io/healthcare-pharmacy/ (GitHub Pages, published from the `main` branch root; every push to `main` updates it within a minute or two)
+
 ## Pages
 
 | Page | File |
