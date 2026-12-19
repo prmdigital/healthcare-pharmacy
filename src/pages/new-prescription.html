@@ -10,13 +10,14 @@ active: new-rx
       <h1>Send us a new prescription</h1>
       <p class="lead">Upload a photo and we'll start on it right away. We'll call if we have any questions.</p>
     </div>
-    <img class="page-illus" src="assets/illustrations/new-prescription.svg" alt="" width="360" height="270">
+    <img fetchpriority="high" class="page-illus" src="assets/illustrations/new-prescription.svg" alt="" width="360" height="270">
   </div>
 </section>
 
 <section class="section">
   <div class="container columns">
     <div>
+      <h2 class="sr-only">How it works</h2>
       <div class="steps steps--stack">
         <div class="step"><h3>Upload your prescription</h3><p>Take a clear photo of the whole page, including your doctor's signature.</p></div>
         <div class="step"><h3>We prepare it</h3><p>Your pharmacist reviews it, checks it against your other medications and fills it.</p></div>
@@ -45,6 +46,7 @@ active: new-rx
         <div class="full"><label for="np-address">Delivery address <span class="opt">(if delivery)</span></label><input id="np-address" name="address" type="text" autocomplete="street-address"></div>
         <div class="full"><label for="np-notes">Anything we should know? <span class="opt">(optional)</span></label><textarea id="np-notes" name="notes" placeholder="Allergies, a new insurance plan, a preferred pickup time"></textarea></div>
         <label class="check full"><input type="checkbox" name="consent" required> The information above is accurate, and Healthcare Pharmacy may contact me about this prescription.</label>
+        <p class="form-privacy full">We use your details only to handle this request. See our <a href="privacy.html">privacy policy</a>.</p>
       </div>
       <button class="btn btn--red" type="submit">Send prescription</button>
       <div class="form-status" role="status" aria-live="polite"></div>

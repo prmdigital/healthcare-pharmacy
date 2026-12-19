@@ -10,7 +10,7 @@ active: vaccinations
       <h1>Flu shots and vaccinations in Surrey</h1>
       <p class="lead">Flu shots, travel vaccines, school requirements and adult boosters, given by our pharmacists in a private room. Walk in or book ahead.</p>
     </div>
-    <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1000&q=75" alt="A vaccine being given in the upper arm" width="1000" height="750">
+    <img fetchpriority="high" src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1000&q=75" srcset="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=75&w=600 600w, https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=75&w=900 900w, https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=75&w=1400 1400w" sizes="(max-width: 860px) 100vw, 45vw" alt="A vaccine being given in the upper arm" width="1000" height="750">
   </div>
 </section>
 
@@ -90,6 +90,7 @@ active: vaccinations
         </div>
         <div class="full"><label for="vx-date">Preferred date <span class="opt">(optional)</span></label><input id="vx-date" name="preferred_date" type="date"></div>
         <label class="check full"><input type="checkbox" name="consent" required> Healthcare Pharmacy may contact me about this booking.</label>
+        <p class="form-privacy full">We use your details only to handle this request. See our <a href="privacy.html">privacy policy</a>.</p>
       </div>
       <button class="btn btn--red" type="submit">Request appointment</button>
       <div class="form-status" role="status" aria-live="polite"></div>

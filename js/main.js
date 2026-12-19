@@ -62,6 +62,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Forms
   document.querySelectorAll("form[data-form]").forEach((form) => {
+    // Until a form service is connected, say so before anyone starts typing
+    if (!FORM_ENDPOINT) {
+      const note = document.createElement("p");
+      note.className = "form-offline";
+      note.innerHTML = `Online requests are coming soon. For now, please call us at <a href="tel:+17789750017">${PHONE_DISPLAY}</a> and we'll take care of it right away.`;
+      const heading = form.querySelector("h2");
+      if (heading) (heading.nextElementSibling || heading).insertAdjacentElement("afterend", note);
+      else form.prepend(note);
+    }
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const status = form.querySelector(".form-status");
@@ -89,6 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         show("ok", form.dataset.success || "Thank you! We've received your request and will contact you shortly.");
+        status.tabIndex = -1;
+        status.focus();
       } catch {
         show("info", `Sorry, something went wrong sending your request. Please call us at ${PHONE_DISPLAY}.`);
       } finally {

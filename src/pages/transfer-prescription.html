@@ -10,7 +10,7 @@ active: transfer
       <h1>Transfer your prescriptions</h1>
       <p class="lead">Tell us where your prescriptions are now. We'll contact your pharmacy and move them over.</p>
     </div>
-    <img class="page-illus" src="assets/illustrations/transfer-prescription.svg" alt="" width="360" height="270">
+    <img fetchpriority="high" class="page-illus" src="assets/illustrations/transfer-prescription.svg" alt="" width="360" height="270">
   </div>
 </section>
 
@@ -55,6 +55,7 @@ active: transfer
           </div>
         </fieldset>
         <label class="check full"><input type="checkbox" name="consent" required> I authorize Healthcare Pharmacy to request my prescriptions from the pharmacy named above.</label>
+        <p class="form-privacy full">We use your details only to handle this request. See our <a href="privacy.html">privacy policy</a>.</p>
       </div>
       <button class="btn btn--red" type="submit">Request transfer</button>
       <div class="form-status" role="status" aria-live="polite"></div>

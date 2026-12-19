@@ -10,7 +10,7 @@ active: refill
       <h1>Refill a prescription</h1>
       <p class="lead">Send your request and we'll have it ready for pickup or delivery.</p>
     </div>
-    <img class="page-illus" src="assets/illustrations/refill-prescription.svg" alt="" width="360" height="270">
+    <img fetchpriority="high" class="page-illus" src="assets/illustrations/refill-prescription.svg" alt="" width="360" height="270">
   </div>
 </section>
 
@@ -46,6 +46,7 @@ active: refill
         <div class="full"><label for="rf-address">Delivery address <span class="opt">(if delivery)</span></label><input id="rf-address" name="address" type="text" autocomplete="street-address"></div>
         <div class="full"><label for="rf-date">Needed by <span class="opt">(optional)</span></label><input id="rf-date" name="needed_by" type="date"></div>
         <label class="check full"><input type="checkbox" name="consent" required> The information above is accurate, and Healthcare Pharmacy may contact me about this refill.</label>
+        <p class="form-privacy full">We use your details only to handle this request. See our <a href="privacy.html">privacy policy</a>.</p>
       </div>
       <button class="btn btn--red" type="submit">Request refill</button>
       <div class="form-status" role="status" aria-live="polite"></div>
