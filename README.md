@@ -29,13 +29,11 @@ Then rebuild:
 python build.py
 ```
 
-## Preview locally
+The build updates the pages in the project root (used by GitHub Pages) and also writes `dist/`, a clean folder with only the website files. Upload the contents of `dist/` to any other web host.
 
-```
-python -m http.server 8080 --bind 127.0.0.1
-```
+## Run it on your computer
 
-Then open http://127.0.0.1:8080
+Double-click `start-site.bat`. It builds the site, opens it in your browser at http://127.0.0.1:8080 and keeps running until you close its window.
 
 ## Online forms
 

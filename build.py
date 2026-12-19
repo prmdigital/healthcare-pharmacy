@@ -10,11 +10,14 @@ Each page in src/pages/ starts with a small header block:
 
 The page body is wrapped with the shared header and footer from src/partials/
 and written to the project root (index.html, services.html, ...).
+A clean copy of just the website files is also written to dist/, ready to
+upload to any web host.
 
 Run:  python build.py
 """
 from pathlib import Path
 import re
+import shutil
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
@@ -59,6 +62,22 @@ def main():
                 .replace("{{body}}", body.strip()))
         (ROOT / page.name).write_text(html, encoding="utf-8")
         print(f"built {page.name}")
+
+    make_dist([p.name for p in pages])
+
+
+def make_dist(page_names):
+    """Copy only the files a web host needs into dist/, ready to upload."""
+    dist = ROOT / "dist"
+    if dist.exists():
+        shutil.rmtree(dist)
+    dist.mkdir()
+    for name in page_names:
+        shutil.copy2(ROOT / name, dist / name)
+    for folder in ("css", "js", "assets"):
+        shutil.copytree(ROOT / folder, dist / folder)
+    (dist / ".nojekyll").touch()
+    print(f"dist/ ready ({len(page_names)} pages)")
 
 
 if __name__ == "__main__":
