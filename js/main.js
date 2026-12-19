@@ -32,6 +32,31 @@ document.addEventListener("DOMContentLoaded", () => {
     .format(new Date()).toLowerCase();
   document.querySelectorAll(`[data-day="${day}"]`).forEach((row) => row.classList.add("today"));
 
+  // "Open now" status in the top bar (Pacific time)
+  const HOURS = { // [open, close] in minutes after midnight
+    monday: [540, 1020], tuesday: [540, 1020], wednesday: [540, 1020], thursday: [540, 1020],
+    friday: [540, 1020], saturday: [540, 660], sunday: [540, 780],
+  };
+  const ORDER = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+  const fmt = (m) => {
+    const h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? "pm" : "am";
+    return `${((h + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${ap}`;
+  };
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Vancouver", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+    .formatToParts(new Date());
+  const nowMin = Number(parts.find((p) => p.type === "hour").value) * 60 + Number(parts.find((p) => p.type === "minute").value);
+  const [open, close] = HOURS[day];
+  let statusText, isOpen = false;
+  if (nowMin >= open && nowMin < close) { isOpen = true; statusText = `Open now · until ${fmt(close)}`; }
+  else if (nowMin < open) { statusText = `Closed · opens today at ${fmt(open)}`; }
+  else {
+    const next = ORDER[(ORDER.indexOf(day) + 1) % 7];
+    statusText = `Closed · opens tomorrow at ${fmt(HOURS[next][0])}`;
+  }
+  document.querySelectorAll("[data-open-status]").forEach((el) => {
+    el.innerHTML = `<span class="status-dot${isOpen ? "" : " closed"}"></span>${statusText}`;
+  });
+
   // Footer year
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 

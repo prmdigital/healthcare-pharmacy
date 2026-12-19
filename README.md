@@ -43,6 +43,10 @@ The forms (new prescription, refill, transfer, minor ailment, vaccination, conta
 
 Patients send health information through these forms, so choose a service and storage that meet BC privacy requirements (PIPA) before switching them on.
 
+## Photos
+
+The photos are free Unsplash images loaded from images.unsplash.com. Photos of the actual store, counter and staff will look better and build more trust: replace the `src` of each `<img>` in `src/pages/` with files in `assets/`.
+
 ## Business details to confirm
 
 Address, phone, fax and hours come from the pharmacy's public directory listing. Confirm them, along with the delivery area and the services offered, before launch.
