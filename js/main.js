@@ -98,3 +98,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+// Hero video: stay on the first frame for visitors who prefer reduced motion
+(() => {
+  const v = document.querySelector(".hero-media--video video");
+  if (!v) return;
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const apply = () => {
+    if (mq.matches) { v.pause(); v.currentTime = 0; }
+    else { v.play().catch(() => {}); }
+  };
+  apply();
+  mq.addEventListener("change", apply);
+})();
