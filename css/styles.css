@@ -205,6 +205,9 @@ strong { color: var(--ink); }
 .action:hover strong { color: var(--navy-800); }
 .action:hover strong::after { transform: translateX(4px); }
 .action span { font-size: .93rem; color: var(--muted); }
+.action:has(.action-icon) { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.action-icon { grid-row: span 2; width: 48px; height: 48px; }
+.action:has(.action-icon) strong, .action:has(.action-icon) span { grid-column: 2; }
 @media (max-width: 900px) {
   .actions .container { grid-template-columns: 1fr 1fr; }
   .action { margin-right: 0; padding: 24px 20px 24px 0; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -228,9 +231,10 @@ strong { color: var(--ink); }
 .service-list h3 { margin: 0 0 4px; font-size: 1.3rem; }
 .service-list p { margin: 0; color: var(--muted); }
 .service-list .go { color: var(--navy-700); font-size: 1.2rem; transition: transform .15s; }
+.service-list .svc-icon { width: 48px; height: 48px; align-self: center; }
 .service-list a:hover h3 { color: var(--navy-800); }
 .service-list a:hover .go { transform: translateX(4px); }
-@media (max-width: 560px) { .service-list a, .service-list .row { grid-template-columns: 32px 1fr; } .service-list .go { display: none; } }
+@media (max-width: 560px) { .service-list a, .service-list .row { grid-template-columns: 40px 1fr; gap: 16px; } .service-list .go { display: none; } .service-list .svc-icon { width: 40px; height: 40px; align-self: start; } }
 
 /* Photo + text split */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
@@ -399,3 +403,14 @@ legend { font-weight: 600; font-size: .94rem; margin-bottom: 8px; color: var(--i
   table.data--stack td:first-child::before { display: none; }
 }
 @media (min-width: 961px) and (max-width: 1180px) { .facts { grid-template-columns: 1fr; gap: 14px; } }
+
+/* Section heading with a supporting illustration */
+.head-illus { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; align-items: center; margin-bottom: 48px; }
+.head-illus h2 { max-width: 16ch; }
+.head-illus img { width: 100%; max-width: 320px; height: auto; justify-self: end; }
+.faq-illus { display: block; width: 100%; max-width: 280px; height: auto; margin-top: 28px; }
+@media (max-width: 900px) {
+  .head-illus { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }
+  .head-illus img { max-width: 220px; justify-self: start; }
+  .faq-illus { display: none; }
+}
