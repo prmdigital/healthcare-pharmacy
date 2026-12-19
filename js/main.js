@@ -111,3 +111,10 @@ document.addEventListener("DOMContentLoaded", () => {
   apply();
   mq.addEventListener("change", apply);
 })();
+
+// Page width without the scrollbar, so full-bleed media can line up with the right edge exactly
+(() => {
+  const set = () => document.documentElement.style.setProperty("--page-w", document.documentElement.clientWidth + "px");
+  set();
+  window.addEventListener("resize", set);
+})();
