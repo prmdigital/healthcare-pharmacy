@@ -452,3 +452,9 @@
 @media (min-width: 1181px) { .p-hero { padding-inline: max(48px, min(80px, (100% - 1200px) / 2)); } }
 .panels .not-found { padding-block: 0; }
 @media (max-width: 350px) { .card { grid-template-columns: 84px minmax(0, 1fr); } .cards--3 .card h3, .card h3 { margin-inline: 14px; } .card p { margin-inline: 14px; } }
+
+/* Medical clinic menu: two columns */
+@media (min-width: 1021px) { .panels .nav .mega--2 { grid-template-columns: repeat(2, max-content); } }
+.points h3 a { color: inherit; }
+.points h3 a:hover { color: var(--red-700); }
+.points + .btn { margin-top: 28px; }

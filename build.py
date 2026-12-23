@@ -42,6 +42,8 @@ QUICK_MENU = (SRC / "partials" / "quick-menu.html").read_text(encoding="utf-8")
 
 SERVICE_PAGES = {"new-rx", "refill", "transfer", "minor-ailments", "renewal", "blister", "compounding", "review",
                  "bp", "quit", "disposal", "delivery", "equipment", "monitoring"}
+CLINIC_PAGES = {"family", "chronic", "diagnostic", "screening", "holter", "walkin", "wcb", "exams", "wound", "iud",
+                "surgery", "joint", "botox"}
 VACCINE_PAGES = {"free-vax", "private-vax", "travel"}
 META_RE =re.compile(r"\A\s*<!--(.*?)-->\s*", re.S)
 
@@ -74,6 +76,8 @@ def main():
         if active in SERVICE_PAGES:
             # Keep the parent "Services" menu item highlighted on its sub-pages
             header = header.replace('data-key="services"', 'class="is-parent-active"')
+        if active in CLINIC_PAGES:
+            header = header.replace('data-key="clinic"', 'class="is-parent-active"')
         if active in VACCINE_PAGES:
             header = header.replace('data-key="vaccinations"', 'class="is-parent-active"')
         if loc:
