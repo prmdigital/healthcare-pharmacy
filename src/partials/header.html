@@ -1,8 +1,7 @@
-<div class="utility">
+<div class="utility" role="region" aria-label="Phone and delivery">
   <div class="container">
-    <span data-open-status><span class="status-dot"></span>Open today 9:00 am – 5:00 pm</span>
-    <span class="hide-sm">Free prescription delivery</span>
-    <span class="push"><a href="tel:+17789750017">778-975-0017</a></span>
+    {{here_status}}<span{{note_class}}>{{here_note}}</span>
+    <span class="push"><a href="tel:{{here_tel}}">{{here_phone}}</a></span>
   </div>
 </div>
 <header class="site-header">
@@ -19,17 +18,55 @@
         <li><a href="index.html" data-key="home">Home</a></li>
         <li class="has-sub">
           <a href="services.html" data-key="services">Services</a>
+          <div class="sub mega">
+            <div>
+              <p class="mega-h">Prescriptions</p>
+              <ul>
+                <li><a href="new-prescription.html" data-key="new-rx">New prescription</a></li>
+                <li><a href="refill-prescription.html" data-key="refill">Refill a prescription</a></li>
+                <li><a href="transfer-prescription.html" data-key="transfer">Transfer a prescription</a></li>
+                <li><a href="prescription-renewal.html" data-key="renewal">Prescription renewals</a></li>
+                <li><a href="blister-packs.html" data-key="blister">Blister packs</a></li>
+                <li><a href="compounding.html" data-key="compounding">Compounding</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-h">Pharmacist care</p>
+              <ul>
+                <li><a href="minor-ailments.html" data-key="minor-ailments">Minor ailments</a></li>
+                <li><a href="medication-reviews.html" data-key="review">Medication reviews</a></li>
+                <li><a href="blood-pressure-checks.html" data-key="bp">Blood pressure checks</a></li>
+                <li><a href="quit-smoking.html" data-key="quit">Quit smoking</a></li>
+                <li><a href="medication-disposal.html" data-key="disposal">Medication disposal</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-h">Care at home</p>
+              <ul>
+                <li><a href="prescription-delivery.html" data-key="delivery">Free delivery</a></li>
+                <li><a href="home-health-equipment.html" data-key="equipment">Home health equipment</a></li>
+                <li><a href="home-monitoring.html" data-key="monitoring">Home monitoring</a></li>
+                <li><a class="mega-all" href="services.html">See all services</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="has-sub">
+          <a href="vaccinations.html" data-key="vaccinations">Vaccinations</a>
           <ul class="sub">
-            <li><a href="services.html">All services</a></li>
-            <li><a href="new-prescription.html" data-key="new-rx">New prescription</a></li>
-            <li><a href="refill-prescription.html" data-key="refill">Refill a prescription</a></li>
-            <li><a href="transfer-prescription.html" data-key="transfer">Transfer a prescription</a></li>
-            <li><a href="minor-ailments.html" data-key="minor-ailments">Minor ailments</a></li>
+            <li><a href="vaccinations.html">All vaccines and booking</a></li>
+            <li><a href="free-vaccines.html" data-key="free-vax">Free vaccines</a></li>
+            <li><a href="private-vaccines.html" data-key="private-vax">Private vaccines</a></li>
+            <li><a href="travel-vaccinations.html" data-key="travel">Travel vaccinations</a></li>
           </ul>
         </li>
-        <li><a href="vaccinations.html" data-key="vaccinations">Vaccinations</a></li>
-        <li><a href="travel-vaccinations.html" data-key="travel">Travel vaccinations</a></li>
-        <li><a href="contact.html" data-key="contact">Visit us</a></li>
+        <li class="has-sub">
+          <a href="contact.html" data-key="contact">Locations</a>
+          <ul class="sub">
+            {{nav_locations}}
+            <li><a href="contact.html#message">Send a message</a></li>
+          </ul>
+        </li>
         <li class="header-cta"><a href="refill-prescription.html">Refill a prescription</a></li>
       </ul>
     </nav>

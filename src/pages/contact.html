@@ -1,31 +1,25 @@
 <!--
-title: Contact & Directions | Healthcare Pharmacy, Surrey BC
-description: Visit Healthcare Pharmacy at 13352 Old Yale Road, Surrey, BC V3T 5A4. Phone 778-975-0017. Open Monday to Friday 9 am to 5 pm, Saturday 9 to 11 am, Sunday 9 am to 1 pm.
+title: Pharmacy Locations in Surrey, New Westminster & Richmond
+description: Find a Healthcare Pharmacy near you in Surrey, New Westminster or Richmond, BC. Addresses, phone numbers, hours and directions, or send us a message.
 active: contact
 -->
 <section class="page-head">
   <div class="container">
-    <div class="breadcrumb"><a href="index.html">Home</a> / Visit us</div>
-    <h1>Visit our Surrey pharmacy</h1>
-    <p class="lead">Drop in during opening hours, give us a call, or send a message. We're happy to help.</p>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Locations</div>
+    <h1>Our pharmacy locations</h1>
+    <p class="lead">Pick the pharmacy closest to you for its address, hours and directions, or send us a message.</p>
   </div>
 </section>
 
 <section class="section">
-  <div class="container visit">
-    <div>
-      <dl class="detail-list">
-        <dt>Address</dt><dd>13352 Old Yale Road<br>Surrey, BC V3T 5A4<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=49.1851552,-122.8523299" target="_blank" rel="noopener">Get directions</a></dd>
-        <dt>Phone</dt><dd><a href="tel:+17789750017">778-975-0017</a></dd>
-        <dt>Fax</dt><dd>778-607-2010<br><span class="muted small">Doctors' offices can fax prescriptions straight to us.</span></dd>
-      </dl>
-      <p class="form-note">Hours may change on statutory holidays. Please call ahead.</p>
-    </div>
-    <iframe class="map" title="Map of Healthcare Pharmacy, 13352 Old Yale Road, Surrey" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=49.1851552,-122.8523299&amp;z=16&amp;output=embed"></iframe>
+  <div class="container">
+    <h2 class="sr-only">Choose a pharmacy</h2>
+    {{location_cards}}
+    <p class="form-note">Hours may change on statutory holidays. Please call ahead. Doctors' offices can fax prescriptions straight to us.</p>
   </div>
 </section>
 
-<section class="section section--paper">
+<section class="section section--paper" id="message">
   <div class="container columns">
     <div>
       <h2>Send a message</h2>
@@ -34,6 +28,7 @@ active: contact
     </div>
     <form class="form-panel" data-form="contact" data-success="Thank you for your message. We'll be in touch soon." novalidate>
       <div class="form-grid" style="margin-top:0">
+        {{location_select}}
         <div><label for="ct-name">Name</label><input id="ct-name" name="name" type="text" autocomplete="name" required></div>
         <div><label for="ct-phone">Phone</label><input id="ct-phone" name="phone" type="tel" autocomplete="tel" required></div>
         <div class="full"><label for="ct-msg">Message</label><textarea id="ct-msg" name="message" required></textarea></div>

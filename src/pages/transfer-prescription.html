@@ -17,7 +17,7 @@ active: transfer
 <section class="section">
   <div class="container columns">
     <div>
-      <h2 style="font-size:1.6rem">We handle the paperwork</h2>
+      <h2>We handle the paperwork</h2>
       <p>When you transfer, we ask your current pharmacy to send the remaining refills on your prescriptions to us. You don't need to call them yourself.</p>
       <ul class="ticks">
         <li>Move one prescription or all of them</li>
@@ -32,6 +32,7 @@ active: transfer
       <h2>Transfer request</h2>
       <p>Takes about two minutes.</p>
       <div class="form-grid">
+        {{location_select}}
         <div><label for="tr-first">First name</label><input id="tr-first" name="first_name" type="text" autocomplete="given-name" required></div>
         <div><label for="tr-last">Last name</label><input id="tr-last" name="last_name" type="text" autocomplete="family-name" required></div>
         <div><label for="tr-dob">Date of birth</label><input id="tr-dob" name="date_of_birth" type="date" required></div>

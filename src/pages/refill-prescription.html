@@ -17,7 +17,7 @@ active: refill
 <section class="section">
   <div class="container columns">
     <div>
-      <h2 style="font-size:1.6rem">Before you start</h2>
+      <h2>Before you start</h2>
       <ul class="ticks">
         <li>Your prescription number is printed on your medication label.</li>
         <li>Allow a few hours for us to prepare it. For same-day pickup, send your request in the morning.</li>
@@ -31,6 +31,7 @@ active: refill
       <h2>Refill request</h2>
       <p>Takes about a minute.</p>
       <div class="form-grid">
+        {{location_select}}
         <div><label for="rf-first">First name</label><input id="rf-first" name="first_name" type="text" autocomplete="given-name" required></div>
         <div><label for="rf-last">Last name</label><input id="rf-last" name="last_name" type="text" autocomplete="family-name" required></div>
         <div><label for="rf-dob">Date of birth</label><input id="rf-dob" name="date_of_birth" type="date" required></div>

@@ -6,7 +6,7 @@ active: travel
 <section class="page-head page-head--media">
   <div class="container">
     <div>
-      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / Travel vaccinations</div>
+      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="vaccinations.html">Vaccinations</a> / Travel vaccinations</div>
       <h1>Travel vaccinations in Surrey</h1>
       <p class="lead">Tell us where you're going and when, and your pharmacist will go through which vaccines are recommended for your trip, then give them here in a private room.</p>
     </div>
@@ -16,7 +16,7 @@ active: travel
 
 <section class="section">
   <div class="container">
-    <div class="columns" style="margin-bottom:40px">
+    <div class="p-head">
       <h2 class="mb-0">Travel vaccines we give</h2>
       <p class="lead mb-0">What you need depends on your destination, the length of your trip, what you'll be doing and your health history. Some vaccines need to be ordered in, so please call or book ahead.</p>
     </div>
@@ -36,7 +36,7 @@ active: travel
 
 <section class="section section--paper">
   <div class="container">
-    <div class="columns" style="margin-bottom:40px">
+    <div class="p-head">
       <h2 class="mb-0">How it works</h2>
       <p class="lead mb-0">Ideally, come in 4 to 6 weeks before you leave. Some vaccines need more than one dose, and protection takes time to build. Leaving sooner? Come in anyway. There's usually still something we can do.</p>
     </div>
@@ -63,6 +63,7 @@ active: travel
       <h2>Book a travel vaccination</h2>
       <p>We'll call to confirm a time.</p>
       <div class="form-grid">
+        {{location_select}}
         <div><label for="tv-first">First name</label><input id="tv-first" name="first_name" type="text" autocomplete="given-name" required></div>
         <div><label for="tv-last">Last name</label><input id="tv-last" name="last_name" type="text" autocomplete="family-name" required></div>
         <div><label for="tv-phone">Phone</label><input id="tv-phone" name="phone" type="tel" autocomplete="tel" required></div>

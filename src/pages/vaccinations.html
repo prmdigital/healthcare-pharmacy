@@ -16,9 +16,9 @@ active: vaccinations
 
 <section class="section">
   <div class="container">
-    <div class="columns" style="margin-bottom:40px">
+    <div class="p-head">
       <h2 class="mb-0">Vaccines we give</h2>
-      <p class="lead mb-0">Many are free for eligible BC residents through the provincial program. Others are covered by many extended health plans, or you can pay for them here.</p>
+      <p class="lead mb-0">Many are <a href="free-vaccines.html">free for eligible BC residents</a>. <a href="private-vaccines.html">Others</a> are covered by many extended health plans, or you can pay for them here.</p>
     </div>
     <div class="grid grid-3">
       <div class="entry"><h3>Influenza</h3><p>Free for most BC residents each fall and winter. Walk in or call ahead.</p></div>
@@ -39,7 +39,7 @@ active: vaccinations
 
 <section class="section section--paper">
   <div class="container">
-    <div class="columns" style="margin-bottom:40px">
+    <div class="p-head">
       <h2 class="mb-0">Vaccines for school, work and travel</h2>
       <p class="lead mb-0">Nursing, medical, dental and other health-care programs usually want proof of immunization before you start. Bring your requirements form and any records you have, and we'll work out what you need.</p>
     </div>
@@ -74,6 +74,7 @@ active: vaccinations
       <h2>Book a vaccination</h2>
       <p>We'll call to confirm a time.</p>
       <div class="form-grid">
+        {{location_select}}
         <div><label for="vx-first">First name</label><input id="vx-first" name="first_name" type="text" autocomplete="given-name" required></div>
         <div><label for="vx-last">Last name</label><input id="vx-last" name="last_name" type="text" autocomplete="family-name" required></div>
         <div><label for="vx-dob">Date of birth</label><input id="vx-dob" name="date_of_birth" type="date" required></div>

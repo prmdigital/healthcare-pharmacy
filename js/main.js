@@ -25,6 +25,22 @@ document.addEventListener("DOMContentLoaded", () => {
         toggle.setAttribute("aria-expanded", "false");
       }
     });
+    // Keep the open menu inside the screen, so its last link can always be reached
+    const fit = () => {
+      if (!nav.classList.contains("open")) return nav.style.removeProperty("max-height");
+      nav.style.maxHeight = `${Math.max(200, window.innerHeight - nav.getBoundingClientRect().top - 12)}px`;
+    };
+    toggle.addEventListener("click", fit);
+    window.addEventListener("resize", fit);
+    window.addEventListener("scroll", fit, { passive: true });
+    // Escape or a tap outside closes it
+    const close = () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("open")) { close(); toggle.focus(); }
+    });
+    document.addEventListener("click", (e) => {
+      if (nav.classList.contains("open") && !e.target.closest(".site-header")) close();
+    });
   }
 
   // Highlight today's opening hours (Pacific time)
@@ -33,10 +49,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(`[data-day="${day}"]`).forEach((row) => row.classList.add("today"));
 
   // "Open now" status in the top bar (Pacific time)
-  const HOURS = { // [open, close] in minutes after midnight
-    monday: [540, 1020], tuesday: [540, 1020], wednesday: [540, 1020], thursday: [540, 1020],
-    friday: [540, 1020], saturday: [540, 660], sunday: [540, 780],
-  };
+  const statusEl = document.querySelector("[data-open-status]");
+  const HOURS = {}; // [open, close] in minutes after midnight, from src/locations.json
+  const mins = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  Object.entries(JSON.parse(statusEl?.dataset.hours || "{}")).forEach(([d, s]) => { HOURS[d] = s.map(mins); });
   const ORDER = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
   const fmt = (m) => {
     const h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? "pm" : "am";
@@ -45,20 +61,47 @@ document.addEventListener("DOMContentLoaded", () => {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Vancouver", hour: "numeric", minute: "numeric", hourCycle: "h23" })
     .formatToParts(new Date());
   const nowMin = Number(parts.find((p) => p.type === "hour").value) * 60 + Number(parts.find((p) => p.type === "minute").value);
-  const [open, close] = HOURS[day];
-  let statusText, isOpen = false;
-  if (nowMin >= open && nowMin < close) { isOpen = true; statusText = `Open now · until ${fmt(close)}`; }
-  else if (nowMin < open) { statusText = `Closed · opens ${fmt(open)}`; }
+  const today = HOURS[day];
+  const isOpen = Boolean(today && nowMin >= today[0] && nowMin < today[1]);
+  let statusText = "closed";
+  if (isOpen) statusText = `open until ${fmt(today[1])}`;
+  else if (today && nowMin < today[0]) statusText = `closed · opens ${fmt(today[0])}`;
   else {
-    const next = ORDER[(ORDER.indexOf(day) + 1) % 7];
-    statusText = `Closed · opens ${fmt(HOURS[next][0])} tomorrow`;
+    for (let i = 1; i <= 7; i++) {
+      const next = ORDER[(ORDER.indexOf(day) + i) % 7];
+      if (!HOURS[next]) continue;
+      const when = i === 1 ? "tomorrow" : next[0].toUpperCase() + next.slice(1);
+      statusText = `closed · opens ${fmt(HOURS[next][0])} ${when}`;
+      break;
+    }
   }
   document.querySelectorAll("[data-open-status]").forEach((el) => {
-    el.innerHTML = `<span class="status-dot${isOpen ? "" : " closed"}"></span>${statusText}`;
+    el.innerHTML = `<span class="status-dot${isOpen ? "" : " closed"}"></span>${el.dataset.city} ${statusText}`;
   });
 
   // Footer year
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  // Small screens: each menu section opens with its own button
+  document.querySelectorAll(".nav .has-sub").forEach((item) => {
+    const name = item.querySelector("a").textContent.trim();
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sub-toggle";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", `Show ${name} menu`);
+    btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    btn.addEventListener("click", () => {
+      const open = item.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    item.querySelector("a").after(btn);
+  });
+
+  // Links from a location page choose that pharmacy in the form
+  const picked = new URLSearchParams(location.search).get("location");
+  const picker = document.getElementById("pharmacy-location");
+  if (picked && picker && [...picker.options].some((o) => o.value === picked)) picker.value = picked;
 
   // Forms
   document.querySelectorAll("form[data-form]").forEach((form) => {
@@ -68,7 +111,8 @@ document.addEventListener("DOMContentLoaded", () => {
       note.className = "form-offline";
       note.innerHTML = `Online requests are coming soon. For now, please call us at <a href="tel:+17789750017">${PHONE_DISPLAY}</a> and we'll take care of it right away.`;
       const heading = form.querySelector("h2");
-      if (heading) (heading.nextElementSibling || heading).insertAdjacentElement("afterend", note);
+      const intro = heading && heading.nextElementSibling;
+      if (heading) (intro && intro.tagName === "P" ? intro : heading).insertAdjacentElement("afterend", note);
       else form.prepend(note);
     }
     form.addEventListener("submit", async (e) => {
@@ -128,4 +172,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const set = () => document.documentElement.style.setProperty("--page-w", document.documentElement.clientWidth + "px");
   set();
   window.addEventListener("resize", set);
+})();
+
+// Floating quick-actions button
+(() => {
+  const fab = document.querySelector("[data-fab]");
+  if (!fab) return;
+  const btn = fab.querySelector(".fab-btn");
+  const menu = fab.querySelector(".fab-menu");
+  const set = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", () => set(menu.hidden));
+  document.addEventListener("click", (e) => { if (!fab.contains(e.target)) set(false); });
+  fab.addEventListener("focusout", (e) => { if (e.relatedTarget && !fab.contains(e.relatedTarget)) set(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu.hidden) { set(false); btn.focus(); }
+  });
 })();

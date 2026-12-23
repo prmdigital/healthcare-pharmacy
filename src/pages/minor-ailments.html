@@ -30,7 +30,7 @@ active: minor-ailments
       </div>
     </div>
     <div>
-      <h3 style="margin-bottom:16px">Conditions we can help with</h3>
+      <h3>Conditions we can help with</h3>
       <ul class="condition-list">
         <li>Acne (mild)</li>
         <li>Allergies and hay fever</li>
@@ -70,6 +70,7 @@ active: minor-ailments
     <form class="form-panel" data-form="minor-ailment" data-success="Thank you. A pharmacist will call you shortly to arrange your assessment." novalidate>
       <h2>Your details</h2>
       <div class="form-grid">
+        {{location_select}}
         <div><label for="ma-first">First name</label><input id="ma-first" name="first_name" type="text" autocomplete="given-name" required></div>
         <div><label for="ma-last">Last name</label><input id="ma-last" name="last_name" type="text" autocomplete="family-name" required></div>
         <div><label for="ma-dob">Date of birth</label><input id="ma-dob" name="date_of_birth" type="date" required></div>

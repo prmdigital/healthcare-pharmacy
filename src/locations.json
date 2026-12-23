@@ -1,0 +1,48 @@
+[
+  {
+    "slug": "surrey",
+    "city": "Surrey",
+    "page": "pharmacy-surrey.html",
+    "blurb": "On Old Yale Road, a short walk from Surrey Central station.",
+    "street": "13352 Old Yale Road",
+    "postal": "V3T 5A4",
+    "phone": "778-975-0017",
+    "fax": "778-607-2010",
+    "email": "",
+    "latitude": "49.1851552",
+    "longitude": "-122.8523299",
+    "hours": {
+      "monday": ["09:00", "17:00"], "tuesday": ["09:00", "17:00"], "wednesday": ["09:00", "17:00"],
+      "thursday": ["09:00", "17:00"], "friday": ["09:00", "17:00"],
+      "saturday": ["09:00", "11:00"], "sunday": ["09:00", "13:00"]
+    }
+  },
+  {
+    "slug": "new-westminster",
+    "city": "New Westminster",
+    "page": "pharmacy-new-westminster.html",
+    "blurb": "Serving Downtown, Uptown, Sapperton, Queensborough and nearby.",
+    "street": "",
+    "postal": "",
+    "phone": "",
+    "fax": "",
+    "email": "",
+    "latitude": "",
+    "longitude": "",
+    "hours": {}
+  },
+  {
+    "slug": "richmond",
+    "city": "Richmond",
+    "page": "pharmacy-richmond.html",
+    "blurb": "Serving City Centre, Steveston, Broadmoor, Hamilton and nearby.",
+    "street": "",
+    "postal": "",
+    "phone": "",
+    "fax": "",
+    "email": "",
+    "latitude": "",
+    "longitude": "",
+    "hours": {}
+  }
+]

@@ -5,49 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{title}}</title>
   <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical}}">
+  {{robots}}
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{description}}">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v={{css_v}}">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Pharmacy",
-    "name": "Healthcare Pharmacy",
-    "description": "Community pharmacy in Surrey, BC offering prescriptions, free delivery, vaccinations and pharmacist prescribing for minor ailments.",
-    "priceRange": "$",
-    "areaServed": { "@type": "City", "name": "Surrey, BC" },
-    "hasMap": "https://www.google.com/maps/search/?api=1&query=13352+Old+Yale+Road+Surrey+BC",
-    "telephone": "+1-778-975-0017",
-    "faxNumber": "+1-778-607-2010",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "13352 Old Yale Road",
-      "addressLocality": "Surrey",
-      "addressRegion": "BC",
-      "postalCode": "V3T 5A4",
-      "addressCountry": "CA"
-    },
-    "geo": { "@type": "GeoCoordinates", "latitude": 49.1851552, "longitude": -122.8523299 },
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "11:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "13:00" }
-    ]
-  }
-  </script>
+  <link rel="stylesheet" href="css/panels.css?v={{panels_v}}">
+  {{schema}}
 </head>
-<body>
+<body class="panels">
 <a class="skip-link" href="#main">Skip to content</a>
 {{header}}
 <main id="main">
 {{body}}
 </main>
 {{footer}}
+{{quick_menu}}
 <script src="js/main.js?v={{js_v}}" defer></script>
 </body>
 </html>
