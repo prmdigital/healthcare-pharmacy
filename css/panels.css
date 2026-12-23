@@ -458,3 +458,10 @@
 .points h3 a { color: inherit; }
 .points h3 a:hover { color: var(--red-700); }
 .points + .btn { margin-top: 28px; }
+
+/* Medical clinic page: illustrated headings and card icons */
+.icon-list li > img { display: block; width: 56px; height: 56px; margin-bottom: 16px; }
+@media (max-width: 600px) {
+  .icon-list li { display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; }
+  .icon-list li > img { width: 48px; height: 48px; margin: 0; grid-row: span 2; }
+}

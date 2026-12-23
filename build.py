@@ -15,6 +15,7 @@ upload to any web host.
 
 Run:  python build.py
 """
+from html import escape
 from pathlib import Path
 import re
 import shutil
@@ -84,8 +85,9 @@ def main():
             header = header.replace('data-key="contact"', 'class="is-parent-active"', 1)
         header = re.sub(r'\s?data-key="[^"]*"', "", header)
         html = (LAYOUT
-                .replace("{{title}}", meta.get("title", "Healthcare Pharmacy"))
-                .replace("{{description}}", meta.get("description", ""))
+                .replace("{{title}}", escape(meta.get("title", "Healthcare Pharmacy")))
+                .replace("{{base}}", BASE_URL)
+                .replace("{{description}}", escape(meta.get("description", "")))
                 .replace("{{canonical}}", BASE_URL + ("" if page.name == "index.html" else page.name))
                 .replace("{{robots}}", '<meta name="robots" content="noindex">' if hidden else "")
                 .replace("{{schema}}", branches.schema(BASE_URL, page.name, meta.get("title", ""), loc))
